@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ordinary — Web Designer & Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&family=Noto+Sans+JP:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #F6F4EF; --bg2: #EDEAE3; --bg3: #E5E1D8;
+  --line: #DEDAD2; --black: #181715; --mid: #706D68; --light: #A8A49E;
+  --out: 'Outfit', sans-serif; --noto: 'Noto Sans JP', sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--black); font-family: var(--noto); font-weight: 300; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+/* NAV */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 26px 60px; transition: background .4s, padding .3s; }
+nav.scrolled { background: rgba(246,244,239,.96); backdrop-filter: blur(16px); padding: 16px 60px; border-bottom: 1px solid var(--line); }
+.nav-logo { font-family: var(--out); font-size: 15px; font-weight: 500; letter-spacing: .04em; color: #fff; text-decoration: none; transition: color .4s; }
+nav.scrolled .nav-logo { color: var(--black); }
+.nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+.nav-links a { font-family: var(--out); font-size: 12px; letter-spacing: .08em; font-weight: 300; color: rgba(255,255,255,.65); text-decoration: none; transition: color .25s; }
+nav.scrolled .nav-links a { color: var(--mid); }
+.nav-links a:hover { color: #fff !important; }
+nav.scrolled .nav-links a:hover { color: var(--black) !important; }
+.nav-cta { padding: 8px 20px; border: 1px solid rgba(255,255,255,.35); font-family: var(--out); font-size: 11px; letter-spacing: .12em; color: rgba(255,255,255,.8) !important; text-decoration: none; transition: all .25s; }
+nav.scrolled .nav-cta { border-color: var(--line); color: var(--mid) !important; }
+.nav-cta:hover { background: rgba(255,255,255,.15) !important; border-color: rgba(255,255,255,.6) !important; }
+nav.scrolled .nav-cta:hover { background: var(--black) !important; color: #fff !important; border-color: var(--black) !important; }
+
+/* HERO */
+.hero { position: relative; height: 100vh; min-height: 640px; overflow: hidden; display: flex; align-items: flex-end; }
+.hero-img { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=1920&auto=format&fit=crop&q=85'); background-size: cover; background-position: center 30%; transform: scale(1.05); animation: zoomOut 12s ease-out forwards; }
+@keyframes zoomOut { to { transform: scale(1); } }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(24,23,21,.2) 0%, rgba(24,23,21,.05) 25%, rgba(24,23,21,.55) 75%, rgba(24,23,21,.78) 100%); }
+.hero-content { position: relative; z-index: 2; width: 100%; padding: 0 60px 72px; opacity: 0; animation: fadeUp 1s ease .4s forwards; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+.hero-label { font-family: var(--out); font-size: 10px; letter-spacing: .32em; font-weight: 300; color: rgba(246,244,239,.5); margin-bottom: 20px; display: flex; align-items: center; gap: 14px; }
+.hero-label::before { content: ''; width: 28px; height: 1px; background: rgba(246,244,239,.3); flex-shrink: 0; }
+.hero-title { font-family: var(--out); font-size: clamp(44px, 6.5vw, 96px); font-weight: 200; line-height: 1.08; letter-spacing: -.02em; color: #fff; margin-bottom: 32px; }
+.hero-title em { font-style: italic; color: rgba(246,244,239,.55); }
+.hero-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; }
+.hero-sub { font-size: 13px; line-height: 2; color: rgba(246,244,239,.55); letter-spacing: .04em; font-weight: 200; max-width: 380px; }
+.hero-badges { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; align-items: flex-end; }
+.hero-badge { font-family: var(--out); font-size: 10px; letter-spacing: .14em; font-weight: 300; color: rgba(246,244,239,.55); display: flex; align-items: center; gap: 8px; }
+.hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: rgba(246,244,239,.4); flex-shrink: 0; }
+.hero-scroll { position: absolute; bottom: 72px; right: 60px; display: flex; flex-direction: column; align-items: center; gap: 10px; opacity: 0; animation: fadeUp .7s ease 1.1s forwards; }
+.hero-scroll span { font-family: var(--out); font-size: 8px; letter-spacing: .3em; color: rgba(246,244,239,.35); writing-mode: vertical-rl; }
+.hero-scroll-bar { width: 1px; height: 52px; background: linear-gradient(to bottom, rgba(246,244,239,.4), transparent); animation: pulse 2.2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:.4;} 50%{opacity:1;} }
+
+/* TICKER */
+.ticker { overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 13px 0; background: var(--bg); }
+.ticker-inner { display: flex; animation: tick 20s linear infinite; width: max-content; }
+@keyframes tick { to { transform: translateX(-50%); } }
+.ticker-item { font-family: var(--out); font-size: 10px; font-weight: 300; letter-spacing: .22em; color: var(--light); padding: 0 32px; white-space: nowrap; display: flex; align-items: center; gap: 32px; }
+.ticker-item::after { content: '·'; color: var(--line); }
+
+/* STRENGTH */
+.strength { padding: 100px 60px; display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; }
+.str-item { padding: 52px 44px; background: var(--bg2); position: relative; overflow: hidden; }
+.str-item:nth-child(2) { background: var(--black); }
+.str-num { font-family: var(--out); font-size: 52px; font-weight: 200; line-height: 1; letter-spacing: -.03em; color: var(--line); margin-bottom: 20px; }
+.str-item:nth-child(2) .str-num { color: rgba(246,244,239,.1); }
+.str-title { font-family: var(--out); font-size: 20px; font-weight: 400; color: var(--black); margin-bottom: 14px; letter-spacing: -.01em; }
+.str-item:nth-child(2) .str-title { color: #fff; }
+.str-body { font-size: 12.5px; line-height: 2; color: var(--mid); font-weight: 200; letter-spacing: .04em; }
+.str-item:nth-child(2) .str-body { color: rgba(246,244,239,.45); }
+
+/* SECTION COMMON */
+.sec-label { font-family: var(--out); font-size: 10px; letter-spacing: .3em; font-weight: 300; color: var(--light); margin-bottom: 12px; }
+.sec-title { font-family: var(--out); font-size: clamp(26px, 3.2vw, 38px); font-weight: 200; letter-spacing: -.01em; line-height: 1.15; color: var(--black); }
+.sec-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.sec-sub { font-family: var(--out); font-size: 11px; letter-spacing: .1em; color: var(--light); font-weight: 300; padding-bottom: 2px; }
+
+/* WORKS */
+.works { padding: 100px 60px 120px; }
+.cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.card:nth-child(1) { grid-column: 1; grid-row: 1 / 3; }
+.card:nth-child(2) { grid-column: 2; grid-row: 1; }
+.card:nth-child(3) { grid-column: 2; grid-row: 2; }
+.card { display: block; text-decoration: none; color: inherit; background: var(--bg2); overflow: hidden; transition: transform .45s cubic-bezier(.25,.46,.45,.94), box-shadow .45s ease; }
+.card:hover { transform: translateY(-5px); box-shadow: 0 24px 56px rgba(24,23,21,.09); }
+.card-img { position: relative; overflow: hidden; }
+.card:nth-child(1) .card-img { height: 100%; min-height: 500px; }
+.card:nth-child(2) .card-img, .card:nth-child(3) .card-img { aspect-ratio: 4/3; }
+.card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s ease; filter: brightness(.92); }
+.card:hover .card-img img { transform: scale(1.04); filter: brightness(.87); }
+.card-num { position: absolute; top: 14px; left: 14px; font-family: var(--out); font-size: 10px; letter-spacing: .16em; font-weight: 300; color: rgba(246,244,239,.75); background: rgba(24,23,21,.35); padding: 3px 9px; backdrop-filter: blur(4px); }
+.card-body { padding: 20px 24px 24px; }
+.card-cat { font-family: var(--out); font-size: 9px; letter-spacing: .28em; color: var(--light); font-weight: 300; margin-bottom: 7px; }
+.card-name { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; font-family: var(--out); font-size: 17px; font-weight: 400; color: var(--black); letter-spacing: -.01em; margin-bottom: 8px; line-height: 1.3; }
+.card-name svg { width: 13px; height: 13px; flex-shrink: 0; stroke: var(--light); fill: none; stroke-width: 1.5; margin-top: 4px; transition: stroke .25s, transform .25s; }
+.card:hover .card-name svg { stroke: var(--black); transform: translate(3px,-3px); }
+.card-desc { font-size: 12px; line-height: 1.85; color: var(--mid); font-weight: 200; letter-spacing: .03em; }
+
+/* SERVICE */
+.service { padding: 100px 60px 120px; background: var(--bg2); }
+.service-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.svc-card { background: var(--bg); padding: 48px 44px 52px; position: relative; text-decoration: none; color: inherit; display: block; transition: background .3s; overflow: hidden; }
+.svc-card:hover { background: var(--black); }
+.svc-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--black); transform: scaleX(0); transform-origin: left; transition: transform .35s ease; }
+.svc-card:hover::after { transform: scaleX(1); background: rgba(246,244,239,.2); }
+.svc-num { font-family: var(--out); font-size: 11px; letter-spacing: .2em; color: var(--light); font-weight: 300; margin-bottom: 24px; transition: color .3s; }
+.svc-card:hover .svc-num { color: rgba(246,244,239,.3); }
+.svc-title { font-family: var(--out); font-size: clamp(18px, 2vw, 24px); font-weight: 300; letter-spacing: -.01em; color: var(--black); margin-bottom: 16px; line-height: 1.25; transition: color .3s; }
+.svc-card:hover .svc-title { color: #fff; }
+.svc-desc { font-size: 12.5px; line-height: 2; color: var(--mid); font-weight: 200; letter-spacing: .03em; margin-bottom: 28px; transition: color .3s; }
+.svc-card:hover .svc-desc { color: rgba(246,244,239,.4); }
+.svc-price { font-family: var(--out); font-size: 13px; font-weight: 300; color: var(--mid); letter-spacing: .04em; margin-bottom: 24px; transition: color .3s; }
+.svc-price span { font-size: 24px; font-weight: 300; letter-spacing: -.01em; color: var(--black); }
+.svc-card:hover .svc-price { color: rgba(246,244,239,.5); }
+.svc-card:hover .svc-price span { color: rgba(246,244,239,.8); }
+.svc-link { font-family: var(--out); font-size: 10px; letter-spacing: .2em; font-weight: 300; color: var(--light); display: flex; align-items: center; gap: 10px; transition: color .3s, gap .3s; }
+.svc-link::after { content: '→'; }
+.svc-card:hover .svc-link { color: rgba(246,244,239,.45); gap: 14px; }
+
+/* FLOW */
+.flow { padding: 100px 60px 120px; }
+.flow-steps { display: grid; grid-template-columns: repeat(5,1fr); gap: 0; position: relative; margin-top: 64px; }
+.flow-steps::before { content: ''; position: absolute; top: 18px; left: 5%; right: 5%; height: 1px; background: var(--line); }
+.flow-step { padding: 0 20px; text-align: center; }
+.flow-dot { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--black); background: var(--bg); margin: 0 auto 24px; position: relative; z-index: 1; }
+.flow-num { font-family: var(--out); font-size: 10px; letter-spacing: .2em; color: var(--light); margin-bottom: 12px; font-weight: 300; }
+.flow-title { font-family: var(--out); font-size: 15px; font-weight: 400; color: var(--black); margin-bottom: 10px; letter-spacing: -.01em; }
+.flow-desc { font-size: 12px; line-height: 1.9; color: var(--mid); font-weight: 200; letter-spacing: .03em; }
+
+/* ABOUT */
+.about { padding: 100px 60px; background: var(--black); }
+.about-inner { display: grid; grid-template-columns: 1fr auto; gap: 80px; align-items: center; }
+.about-en { font-family: var(--out); font-size: 10px; letter-spacing: .3em; color: rgba(246,244,239,.25); font-weight: 300; margin-bottom: 24px; }
+.about-title { font-family: var(--out); font-size: clamp(26px,3.2vw,42px); font-weight: 200; letter-spacing: -.01em; line-height: 1.2; color: #fff; margin-bottom: 28px; }
+.about-title em { font-style: italic; color: rgba(246,244,239,.4); }
+.about-body { font-size: 13.5px; line-height: 2.2; color: rgba(246,244,239,.45); font-weight: 200; letter-spacing: .04em; margin-bottom: 36px; max-width: 520px; }
+.about-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { padding: 6px 14px; border: 1px solid rgba(246,244,239,.12); font-family: var(--out); font-size: 10px; letter-spacing: .1em; font-weight: 300; color: rgba(246,244,239,.38); transition: border-color .25s, color .25s; }
+.tag:hover { border-color: rgba(246,244,239,.35); color: rgba(246,244,239,.7); }
+.about-avatar { width: 140px; height: 140px; border-radius: 50%; border: 1px solid rgba(246,244,239,.1); overflow: hidden; background: transparent; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.about-avatar img { width: 100%; height: 100%; object-fit: contain; display: block; filter: invert(1); }
+
+/* COCONALA CTA */
+.cta-section { padding: 100px 60px; background: var(--bg2); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.cta-label { font-family: var(--out); font-size: 10px; letter-spacing: .32em; color: var(--light); font-weight: 300; margin-bottom: 20px; }
+.cta-title { font-family: var(--out); font-size: clamp(28px,4vw,52px); font-weight: 200; letter-spacing: -.02em; line-height: 1.1; color: var(--black); margin-bottom: 16px; }
+.cta-title em { font-style: italic; color: var(--mid); }
+.cta-sub { font-size: 13px; line-height: 2; color: var(--mid); letter-spacing: .04em; font-weight: 200; margin-bottom: 44px; max-width: 400px; }
+.btn-primary { display: inline-flex; align-items: center; gap: 14px; padding: 18px 52px; background: var(--black); color: #fff; font-family: var(--out); font-size: 12px; letter-spacing: .2em; text-decoration: none; font-weight: 300; transition: opacity .25s; }
+.btn-primary:hover { opacity: .75; }
+.btn-primary svg { width: 14px; height: 14px; fill: none; stroke: rgba(255,255,255,.5); stroke-width: 1.5; flex-shrink: 0; }
+.cta-note { margin-top: 18px; font-family: var(--out); font-size: 11px; color: var(--light); letter-spacing: .08em; font-weight: 300; }
+.cta-buttons { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.btn-primary { display: inline-flex; align-items: center; gap: 14px; padding: 18px 44px; background: var(--black); color: #fff; font-family: var(--out); font-size: 12px; letter-spacing: .2em; text-decoration: none; font-weight: 300; transition: opacity .25s; }
+.btn-primary:hover { opacity: .75; }
+.btn-primary svg { width: 14px; height: 14px; fill: none; stroke: rgba(255,255,255,.5); stroke-width: 1.5; flex-shrink: 0; }
+.btn-crowdworks { display: inline-flex; align-items: center; gap: 14px; padding: 18px 44px; background: transparent; border: 1px solid var(--black); color: var(--black); font-family: var(--out); font-size: 12px; letter-spacing: .2em; text-decoration: none; font-weight: 300; transition: background .25s, color .25s; }
+.btn-crowdworks:hover { background: var(--black); color: #fff; }
+.btn-crowdworks svg { width: 14px; height: 14px; fill: none; stroke: var(--black); stroke-width: 1.5; flex-shrink: 0; transition: stroke .25s; }
+.btn-crowdworks:hover svg { stroke: #fff; }
+
+/* FAQ */
+.faq { padding: 100px 60px 120px; }
+.faq-list { max-width: 760px; margin-top: 56px; }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-q { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; cursor: pointer; gap: 16px; }
+.faq-q-text { font-size: 14px; letter-spacing: .04em; font-weight: 300; color: var(--black); line-height: 1.6; }
+.faq-icon { width: 20px; height: 20px; position: relative; flex-shrink: 0; }
+.faq-icon::before, .faq-icon::after { content: ''; position: absolute; top: 50%; left: 50%; width: 12px; height: 1px; background: var(--mid); transform: translate(-50%,-50%); transition: transform .3s, opacity .3s; }
+.faq-icon::after { transform: translate(-50%,-50%) rotate(90deg); }
+.faq-item.open .faq-icon::after { opacity: 0; transform: translate(-50%,-50%) rotate(0); }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
+.faq-item.open .faq-a { max-height: 200px; }
+.faq-a-text { font-size: 13px; color: var(--mid); line-height: 2; letter-spacing: .04em; font-weight: 200; padding-bottom: 20px; }
+
+/* FOOTER */
+footer { padding: 36px 60px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.footer-logo { font-family: var(--out); font-size: 14px; font-weight: 500; letter-spacing: .04em; color: var(--mid); }
+.footer-copy { font-family: var(--out); font-size: 11px; letter-spacing: .06em; color: var(--light); font-weight: 300; }
+
+/* REVEAL */
+.js-ready .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s ease; }
+.js-ready .reveal.visible { opacity: 1; transform: translateY(0); }
+.js-ready .r1 { transition-delay: .1s; } .js-ready .r2 { transition-delay: .2s; } .js-ready .r3 { transition-delay: .3s; }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  nav, nav.scrolled { padding: 20px 40px; }
+  .hero-content { padding: 0 40px 64px; }
+  .hero-scroll { right: 40px; }
+  .strength, .works, .service, .flow, .about, .cta-section, .faq { padding-left: 40px; padding-right: 40px; }
+  footer { padding: 32px 40px; }
+  .strength { grid-template-columns: 1fr; gap: 2px; padding-top: 80px; padding-bottom: 0; }
+  .flow-steps { grid-template-columns: repeat(3,1fr); row-gap: 48px; }
+  .flow-steps::before { display: none; }
+}
+@media (max-width: 768px) {
+  nav, nav.scrolled { padding: 16px 24px; }
+  .nav-links { gap: 16px; }
+  .nav-cta { display: none; }
+  .hero-content { padding: 0 24px 52px; }
+  .hero-title { font-size: clamp(36px,9vw,52px); }
+  .hero-row { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .hero-scroll { display: none; }
+  .strength, .works, .service, .flow, .cta-section, .faq { padding-left: 24px; padding-right: 24px; }
+  .about { padding: 72px 24px; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .card:nth-child(1), .card:nth-child(2), .card:nth-child(3) { grid-column: 1; grid-row: auto; }
+  .card:nth-child(1) .card-img { min-height: unset; aspect-ratio: 16/9; }
+  .service-grid { grid-template-columns: 1fr; }
+  .about-inner { grid-template-columns: 1fr; gap: 40px; }
+  .about-avatar { display: none; }
+  .flow-steps { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+  footer { padding: 28px 24px; }
+}
+@media (max-width: 480px) {
+  .nav-links { display: none; }
+  .hero-title { font-size: clamp(30px,10vw,44px); }
+  .flow-steps { grid-template-columns: 1fr; }
+  .svc-card { padding: 36px 28px 40px; }
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="index.html" class="nav-logo">ordinary</a>
+  <ul class="nav-links">
+    <li><a href="#works">Works</a></li>
+    <li><a href="#service">Service</a></li>
+    <li><a href="#flow">Flow</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-cta">ご依頼はこちら</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-label">WEB DESIGNER &amp; DEVELOPER</p>
+    <h1 class="hero-title">
+      Design that<br><em>moves</em> people.
+    </h1>
+    <div class="hero-row">
+      <p class="hero-sub">
+        ブランドの本質を、画面に宿す。<br>
+        ただ綺麗なだけじゃなく、人の心を動かすWebをつくります。
+      </p>
+      <div class="hero-badges">
+        <span class="hero-badge">コストパフォーマンスの高い制作</span>
+        <span class="hero-badge">細部までこだわったデザイン</span>
+        <span class="hero-badge">スケジュールに合わせた柔軟な対応</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-bar"></div>
+    <span>SCROLL</span>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="ticker-item">COST EFFECTIVE</span><span class="ticker-item">HIGH QUALITY</span><span class="ticker-item">FAST &amp; RELIABLE</span><span class="ticker-item">WEB DESIGN</span><span class="ticker-item">LP制作</span><span class="ticker-item">コーディング</span><span class="ticker-item">HP制作</span><span class="ticker-item">Wix</span><span class="ticker-item">WordPress</span>
+    <span class="ticker-item">COST EFFECTIVE</span><span class="ticker-item">HIGH QUALITY</span><span class="ticker-item">FAST &amp; RELIABLE</span><span class="ticker-item">WEB DESIGN</span><span class="ticker-item">LP制作</span><span class="ticker-item">コーディング</span><span class="ticker-item">HP制作</span><span class="ticker-item">Wix</span><span class="ticker-item">WordPress</span>
+  </div>
+</div>
+
+<!-- STRENGTH -->
+<section class="strength">
+  <div class="str-item reveal">
+    <p class="str-num">01</p>
+    <h3 class="str-title">適正価格</h3>
+    <p class="str-body">フリーランスならではのシンプルな体制で、余分なコストをかけずにお届けします。「価格以上の仕上がり」を常に意識しています。</p>
+  </div>
+  <div class="str-item reveal r1">
+    <p class="str-num">02</p>
+    <h3 class="str-title">高品質</h3>
+    <p class="str-body">1ピクセルまでこだわったデザインと、クリーンなコード実装。ブランドの世界観を丁寧に読み解き、細部まで誠実につくります。</p>
+  </div>
+  <div class="str-item reveal r2">
+    <p class="str-num">03</p>
+    <h3 class="str-title">スピード納品</h3>
+    <p class="str-body">LP制作は最短1週間から対応可能。ご要望のスケジュールに合わせて、スピードと品質を両立した制作を行います。</p>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section class="works" id="works">
+  <div class="sec-header reveal">
+    <div><p class="sec-label">WORKS</p><h2 class="sec-title">Selected<br>Projects</h2></div>
+    <span class="sec-sub">03 projects</span>
+  </div>
+  <div class="cards-grid">
+    <a href="haku/index.html" class="card reveal" target="_blank">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000&auto=format&fit=crop&q=80" alt="HAKŪ" loading="lazy">
+        <span class="card-num">01</span>
+      </div>
+      <div class="card-body">
+        <p class="card-cat">INTERIOR DESIGN STUDIO</p>
+        <p class="card-name">HAKŪ — 空間設計事務所<svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></p>
+        <p class="card-desc">高級インテリア・建築設計事務所の多ページWebサイト。余白の美学をコンセプトに、クリーン・ミニマルなデザインで構築。</p>
+      </div>
+    </a>
+    <a href="sora/index.html" class="card reveal r1" target="_blank">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&auto=format&fit=crop&q=80" alt="SORA" loading="lazy">
+        <span class="card-num">02</span>
+      </div>
+      <div class="card-body">
+        <p class="card-cat">SPECIALTY COFFEE BRAND</p>
+        <p class="card-name">SORA Coffee<svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></p>
+        <p class="card-desc">スペシャルティコーヒーブランドのLP。温かみと洗練を両立させたエディトリアルデザイン。</p>
+      </div>
+    </a>
+    <a href="terra/index.html" class="card reveal r2" target="_blank">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&auto=format&fit=crop&q=80" alt="TERRA" loading="lazy">
+        <span class="card-num">03</span>
+      </div>
+      <div class="card-body">
+        <p class="card-cat">ORGANIC RESTAURANT</p>
+        <p class="card-name">TERRA<svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></p>
+        <p class="card-desc">オーガニックレストランのLP。土と緑をテーマにした、ぬくもりのある有機的なデザイン。</p>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- SERVICE -->
+<section class="service" id="service">
+  <div class="sec-header reveal">
+    <div><p class="sec-label">SERVICE</p><h2 class="sec-title">価格以上の、<br>本気のデザインを。</h2></div>
+  </div>
+  <div class="service-grid">
+    <a href="service-design.html" class="svc-card reveal">
+      <p class="svc-num">01</p>
+      <h3 class="svc-title">Webデザイン</h3>
+      <p class="svc-desc">Figmaを使ったWebデザイン制作。ブランドの世界観を反映した、見た目も使い心地もこだわったデザインをご提供。デザインデータのみのご依頼も可能です。</p>
+      <p class="svc-price"><span>¥20,000</span>〜（税込）</p>
+      <span class="svc-link">詳しく見る</span>
+    </a>
+    <a href="service-lp.html" class="svc-card reveal r1">
+      <p class="svc-num">02</p>
+      <h3 class="svc-title">LP制作</h3>
+      <p class="svc-desc">商品・サービスの魅力を最大限に伝えるランディングページ制作。デザインからコーディングまでワンストップ対応。最短1週間〜納品可能です。</p>
+      <p class="svc-price"><span>¥20,000</span>〜（税込）</p>
+      <span class="svc-link">詳しく見る</span>
+    </a>
+    <a href="service-coding.html" class="svc-card reveal r2">
+      <p class="svc-num">03</p>
+      <h3 class="svc-title">コーディング</h3>
+      <p class="svc-desc">デザインカンプからの忠実なHTML/CSS/JSコーディング。レスポンシブ対応・SEOを意識した実装を行います。デザイナーさんとの分業にも対応。</p>
+      <p class="svc-price"><span>¥12,000</span>〜（税込）</p>
+      <span class="svc-link">詳しく見る</span>
+    </a>
+    <a href="service-hp.html" class="svc-card reveal r3">
+      <p class="svc-num">04</p>
+      <h3 class="svc-title">HP制作<small style="font-size:.7em;font-weight:300;"> Wix / WordPress</small></h3>
+      <p class="svc-desc">コーポレートサイト・店舗サイトなどのHP制作。特に<strong style="font-weight:400;">Wixを推奨</strong>しています。ノーコードで運用できるため、納品後にご自身で更新・修正が可能です。</p>
+      <p class="svc-price"><span>¥20,000</span>〜（税込・ページ数により変動）</p>
+      <span class="svc-link">詳しく見る</span>
+    </a>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section class="flow" id="flow">
+  <div class="sec-header reveal">
+    <div><p class="sec-label">FLOW</p><h2 class="sec-title">ご依頼から<br>納品までの流れ</h2></div>
+  </div>
+  <div class="flow-steps">
+    <div class="flow-step reveal">
+      <div class="flow-dot"></div>
+      <p class="flow-num">01</p>
+      <h3 class="flow-title">ご相談</h3>
+      <p class="flow-desc">クラウドワークスのメッセージよりお気軽にご相談ください。要件・予算・スケジュールを教えていただければスムーズです。</p>
+    </div>
+    <div class="flow-step reveal r1">
+      <div class="flow-dot"></div>
+      <p class="flow-num">02</p>
+      <h3 class="flow-title">ヒアリング</h3>
+      <p class="flow-desc">ターゲット・世界観・参考サイトなどをヒアリング。方向性を一緒に固めていきます。</p>
+    </div>
+    <div class="flow-step reveal r2">
+      <div class="flow-dot"></div>
+      <p class="flow-num">03</p>
+      <h3 class="flow-title">お見積もり</h3>
+      <p class="flow-desc">内容をもとにお見積もりを提出。ご納得いただけましたら着手金のお支払いへ進みます。</p>
+    </div>
+    <div class="flow-step reveal">
+      <div class="flow-dot"></div>
+      <p class="flow-num">04</p>
+      <h3 class="flow-title">制作・修正</h3>
+      <p class="flow-desc">デザイン案を提出後、2回までの修正に対応します。丁寧にすり合わせながら進めます。</p>
+    </div>
+    <div class="flow-step reveal r1">
+      <div class="flow-dot"></div>
+      <p class="flow-num">05</p>
+      <h3 class="flow-title">納品</h3>
+      <p class="flow-desc">最終確認後に納品・公開サポートまで対応。アフターフォローもお気軽にご相談ください。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-left reveal">
+      <p class="about-en">ABOUT</p>
+      <h2 class="about-title">ordinary<br><em>という名の、</em><br>デザイナー。</h2>
+      <p class="about-body">フリーランスのWebデザイナー・フロントエンドエンジニア。ブランドの「らしさ」を丁寧に読み解き、それをそのまま画面に落とし込むことを大切にしています。<br><br>直接やり取りできるフリーランスだからこそ、スピーディな対応とコストパフォーマンスの高い制作を実現しています。</p>
+      <div class="about-tags">
+        <span class="tag">HTML / CSS</span><span class="tag">JavaScript</span><span class="tag">Figma</span>
+        <span class="tag">Wix</span><span class="tag">WordPress</span><span class="tag">Responsive</span>
+        <span class="tag">LP制作</span><span class="tag">サイト制作</span>
+      </div>
+    </div>
+    <div class="about-avatar reveal r1">
+      <img src="avatar.png" alt="ordinary">
+    </div>
+  </div>
+</section>
+
+<!-- COCONALA CTA -->
+<section class="cta-section" id="contact">
+  <p class="cta-label reveal">CONTACT</p>
+  <h2 class="cta-title reveal r1">まずは、<br><em>気軽に相談を。</em></h2>
+  <p class="cta-sub reveal r2">ご依頼・お見積もり・ご相談はお気軽にどうぞ。メッセージをいただければ24時間以内にご返信します。</p>
+  <div class="cta-buttons reveal r3">
+    <a href="https://crowdworks.jp/public/employees/5162406" target="_blank" class="btn-primary">
+      クラウドワークスでご依頼・ご相談
+      <svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+    </a>
+  </div>
+  <p class="cta-note reveal">クラウドワークス → ordinary のプロフィールページへ移動します</p>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="sec-header reveal">
+    <div><p class="sec-label">FAQ</p><h2 class="sec-title">よくある<br>ご質問</h2></div>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item reveal">
+      <div class="faq-q"><span class="faq-q-text">修正は何回まで対応していただけますか？</span><span class="faq-icon"></span></div>
+      <div class="faq-a"><p class="faq-a-text">基本的に2回まで修正対応しています。それ以上の修正については、都度お見積もりの上で対応可能です。</p></div>
+    </div>
+    <div class="faq-item reveal r1">
+      <div class="faq-q"><span class="faq-q-text">制作期間はどのくらいかかりますか？</span><span class="faq-icon"></span></div>
+      <div class="faq-a"><p class="faq-a-text">LPは最短1週間〜2週間、Webサイトは3〜6週間が目安です。急ぎのご依頼もお気軽にご相談ください。</p></div>
+    </div>
+    <div class="faq-item reveal r2">
+      <div class="faq-q"><span class="faq-q-text">なぜリーズナブルな価格で提供できるのですか？</span><span class="faq-icon"></span></div>
+      <div class="faq-a"><p class="faq-a-text">フリーランスとして直接対応しているため、制作会社のような間接コストが発生しません。その分をそのまま価格に反映しています。価格に関わらず、すべての案件に誠実に向き合うことをお約束します。</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q"><span class="faq-q-text">Wixをおすすめする理由はなんですか？</span><span class="faq-icon"></span></div>
+      <div class="faq-a"><p class="faq-a-text">Wixはノーコードで操作できるため、納品後にご自身でテキストや画像の更新が可能です。「文字を1行直したいだけなのに費用がかかる」という状況がなくなります。運用コストを大幅に下げられます。</p></div>
+    </div>
+    <div class="faq-item reveal r1">
+      <div class="faq-q"><span class="faq-q-text">デザインだけ・コーディングだけの依頼は可能ですか？</span><span class="faq-icon"></span></div>
+      <div class="faq-a"><p class="faq-a-text">はい、もちろん可能です。デザインデータのみ・コーディングのみのご依頼にも柔軟に対応しています。ご要件をお聞かせください。</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-logo">ordinary</span>
+  <p class="footer-copy">© 2025 ordinary. All rights reserved.</p>
+</footer>
+
+<script>
+(function () {
+  document.body.classList.add('js-ready');
+  window.addEventListener('scroll', function () {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 48);
+  }, { passive: true });
+  var els = document.querySelectorAll('.reveal');
+  var timer = setTimeout(function () { els.forEach(function (el) { el.classList.add('visible'); }); }, 1500);
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+      if (!document.querySelector('.reveal:not(.visible)')) clearTimeout(timer);
+    }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
+    els.forEach(function (el) { obs.observe(el); });
+  } else { clearTimeout(timer); els.forEach(function (el) { el.classList.add('visible'); }); }
+  document.querySelectorAll('.faq-q').forEach(function (q) {
+    q.addEventListener('click', function () {
+      var item = q.parentElement;
+      var open = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function (i) { i.classList.remove('open'); });
+      if (!open) item.classList.add('open');
+    });
+  });
+}());
+</script>
+</body>
+</html>
