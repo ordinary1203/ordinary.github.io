@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TERRA — Farm to Table Restaurant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Sans+JP:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  :root {
+    --soil: #1A1810;
+    --bark: #2E2A20;
+    --moss: #3D4A2F;
+    --sage: #6B7A54;
+    --fern: #8FA46E;
+    --leaf: #B8CA9A;
+    --cream: #F4F0E4;
+    --parchment: #EAE3CE;
+    --warm: #C4A96A;
+    --fraun: 'Fraunces', serif;
+    --sans: 'Noto Sans JP', sans-serif;
+  }
+  html { scroll-behavior:smooth; }
+  body { background:var(--cream); color:var(--soil); font-family:var(--sans); font-weight:300; overflow-x:hidden; cursor:none; }
+
+  .cursor { position:fixed; width:8px; height:8px; background:var(--moss); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:width .3s,height .3s,background .3s; }
+  .cursor-ring { position:fixed; width:32px; height:32px; border:1px solid rgba(143,164,110,.5); border-radius:50%; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:width .3s,height .3s,opacity .3s; opacity:.6; }
+  .cursor.hover { width:12px; height:12px; background:var(--fern); }
+  .cursor-ring.hover { width:52px; height:52px; border-color:var(--fern); opacity:.3; }
+  @media (hover:none){ .cursor,.cursor-ring{display:none;} body{cursor:auto;} }
+
+  /* NAV */
+  nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:28px 60px; transition:background .4s,padding .3s; }
+  nav.scrolled { background:rgba(244,240,228,.95); backdrop-filter:blur(12px); padding:18px 60px; border-bottom:1px solid rgba(184,202,154,.3); }
+  .nav-logo { font-family:var(--fraun); font-size:22px; font-weight:300; letter-spacing:.12em; color:var(--cream); text-decoration:none; transition:color .4s; }
+  nav.scrolled .nav-logo { color:var(--soil); }
+  .nav-links { display:flex; gap:40px; list-style:none; }
+  .nav-links a { font-size:11px; letter-spacing:.18em; color:rgba(244,240,228,.75); text-decoration:none; font-weight:300; transition:color .3s; }
+  nav.scrolled .nav-links a { color:var(--sage); }
+  .nav-links a:hover { color:var(--fern); }
+
+  /* HERO */
+  .hero { position:relative; height:100vh; min-height:640px; overflow:hidden; display:flex; align-items:flex-end; }
+  .hero-img { position:absolute; inset:0; background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&auto=format&fit=crop&q=80'); background-size:cover; background-position:center 40%; transform:scale(1.05); animation:hz 12s ease-out forwards; }
+  @keyframes hz{to{transform:scale(1);}}
+  .hero-overlay { position:absolute; inset:0; background:linear-gradient(to bottom,rgba(26,24,16,.2) 0%,rgba(26,24,16,.08) 35%,rgba(26,24,16,.65) 100%); }
+  .hero-content { position:relative; z-index:2; padding:0 60px 80px; opacity:0; animation:fu 1.1s ease .5s forwards; width:100%; }
+  @keyframes fu{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+  .hero-season { font-size:9px; letter-spacing:.4em; color:var(--leaf); font-weight:300; margin-bottom:20px; }
+  .hero-title { font-family:var(--fraun); font-size:clamp(60px,9vw,120px); font-weight:300; line-height:.95; color:var(--cream); letter-spacing:.01em; margin-bottom:28px; }
+  .hero-title em { font-style:italic; color:var(--leaf); }
+  .hero-bottom { display:flex; justify-content:space-between; align-items:flex-end; }
+  .hero-sub { font-size:13px; letter-spacing:.08em; color:rgba(244,240,228,.65); line-height:1.9; max-width:360px; font-weight:200; }
+  .hero-reserve { display:flex; flex-direction:column; align-items:flex-end; gap:12px; }
+  .hero-reserve-label { font-size:9px; letter-spacing:.3em; color:var(--leaf); font-weight:300; }
+  .btn-reserve { padding:14px 36px; background:var(--moss); border:none; color:var(--cream); font-family:var(--sans); font-size:10px; letter-spacing:.25em; cursor:pointer; font-weight:300; transition:background .3s; text-decoration:none; display:inline-block; }
+  .btn-reserve:hover { background:var(--sage); }
+
+  /* PHILOSOPHY */
+  .philosophy { display:grid; grid-template-columns:1fr 1fr; min-height:560px; }
+  .phil-body { padding:100px 80px 100px 60px; display:flex; flex-direction:column; justify-content:center; }
+  .section-label { font-size:9px; letter-spacing:.4em; color:var(--fern); font-weight:300; margin-bottom:40px; display:flex; align-items:center; gap:16px; }
+  .section-label::after { content:''; width:36px; height:1px; background:var(--fern); flex-shrink:0; }
+  .phil-heading { font-family:var(--fraun); font-size:clamp(28px,3vw,46px); font-weight:300; line-height:1.25; color:var(--soil); letter-spacing:.01em; margin-bottom:32px; }
+  .phil-heading em { font-style:italic; color:var(--moss); }
+  .phil-text { font-size:13.5px; line-height:2.3; color:var(--sage); font-weight:300; letter-spacing:.05em; margin-bottom:40px; }
+  .btn-text { font-size:11px; letter-spacing:.22em; color:var(--soil); text-decoration:none; display:inline-flex; align-items:center; gap:14px; font-weight:300; transition:gap .3s; }
+  .btn-text::after { content:''; width:36px; height:1px; background:var(--soil); transition:width .3s; flex-shrink:0; }
+  .btn-text:hover { gap:20px; }
+  .btn-text:hover::after { width:52px; }
+  .phil-img { position:relative; overflow:hidden; }
+  .phil-img img { width:100%; height:100%; object-fit:cover; transition:transform .8s ease; }
+  .phil-img:hover img { transform:scale(1.03); }
+
+  /* SEASON MENU */
+  .season { background:var(--bark); padding:100px 60px; }
+  .season .section-label { color:var(--fern); }
+  .season .section-label::after { background:var(--fern); }
+  .season-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:64px; }
+  .season-heading { font-family:var(--fraun); font-size:clamp(32px,3.8vw,56px); font-weight:300; color:var(--cream); letter-spacing:.01em; line-height:1.15; }
+  .season-heading em { font-style:italic; color:var(--leaf); }
+  .season-note { font-size:12px; color:rgba(244,240,228,.35); letter-spacing:.06em; font-weight:200; max-width:260px; text-align:right; line-height:1.8; }
+  .season-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; }
+  .dish-card { background:var(--soil); overflow:hidden; position:relative; }
+  .dish-card.full { grid-column:span 2; }
+  .dish-img { aspect-ratio:16/9; overflow:hidden; }
+  .dish-card.full .dish-img { aspect-ratio:21/9; }
+  .dish-img img { width:100%; height:100%; object-fit:cover; transition:transform .7s ease; filter:brightness(.85); }
+  .dish-card:hover .dish-img img { transform:scale(1.04); filter:brightness(.75); }
+  .dish-body { padding:28px 32px 32px; }
+  .dish-course { font-size:9px; letter-spacing:.3em; color:var(--fern); margin-bottom:10px; font-weight:300; }
+  .dish-name { font-family:var(--fraun); font-size:22px; font-weight:300; color:var(--cream); letter-spacing:.02em; margin-bottom:10px; }
+  .dish-desc { font-size:12px; color:rgba(244,240,228,.4); line-height:1.9; font-weight:200; letter-spacing:.04em; }
+
+  /* FARM */
+  .farm { display:grid; grid-template-columns:6fr 6fr; min-height:520px; }
+  .farm-imgs { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:2px; }
+  .farm-imgs img { width:100%; height:100%; object-fit:cover; display:block; }
+  .farm-imgs img:first-child { grid-row:span 2; }
+  .farm-body { padding:80px 60px 80px 72px; display:flex; flex-direction:column; justify-content:center; background:var(--parchment); }
+  .farm-heading { font-family:var(--fraun); font-size:clamp(26px,2.8vw,42px); font-weight:300; line-height:1.3; color:var(--soil); letter-spacing:.01em; margin-bottom:28px; }
+  .farm-heading em { font-style:italic; color:var(--moss); }
+  .farm-text { font-size:13px; line-height:2.2; color:var(--sage); font-weight:300; letter-spacing:.05em; margin-bottom:36px; }
+  .farm-tags { display:flex; gap:8px; flex-wrap:wrap; }
+  .farm-tag { padding:8px 16px; border:1px solid rgba(61,74,47,.3); font-size:10px; letter-spacing:.15em; color:var(--moss); font-weight:300; }
+
+  /* RESERVE */
+  .reserve-section { padding:120px 60px; display:flex; justify-content:space-between; align-items:center; gap:60px; background:var(--cream); border-top:1px solid rgba(143,164,110,.2); }
+  .reserve-text {}
+  .reserve-eyebrow { font-size:9px; letter-spacing:.4em; color:var(--fern); margin-bottom:20px; font-weight:300; }
+  .reserve-heading { font-family:var(--fraun); font-size:clamp(32px,4vw,58px); font-weight:300; line-height:1.1; color:var(--soil); letter-spacing:.01em; margin-bottom:24px; }
+  .reserve-heading em { font-style:italic; color:var(--moss); }
+  .reserve-info { display:flex; gap:48px; }
+  .reserve-info-item {}
+  .reserve-info-label { font-size:9px; letter-spacing:.3em; color:var(--fern); margin-bottom:6px; font-weight:300; }
+  .reserve-info-value { font-size:13px; color:var(--sage); letter-spacing:.06em; font-weight:200; line-height:1.7; }
+  .reserve-form { display:flex; flex-direction:column; gap:16px; min-width:320px; }
+  .reserve-input { background:transparent; border:none; border-bottom:1px solid rgba(143,164,110,.4); padding:10px 0; font-family:var(--sans); font-size:13px; color:var(--soil); font-weight:200; letter-spacing:.06em; outline:none; transition:border-color .3s; }
+  .reserve-input::placeholder { color:rgba(26,24,16,.3); }
+  .reserve-input:focus { border-bottom-color:var(--moss); }
+  .reserve-select { -webkit-appearance:none; }
+  .btn-submit-green { padding:15px 44px; background:var(--moss); border:none; color:var(--cream); font-family:var(--sans); font-size:10px; letter-spacing:.3em; cursor:pointer; font-weight:300; transition:background .3s; align-self:flex-start; margin-top:8px; }
+  .btn-submit-green:hover { background:var(--sage); }
+
+  footer { background:var(--soil); padding:48px 60px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; }
+  .footer-logo { font-family:var(--fraun); font-size:20px; font-weight:300; letter-spacing:.12em; color:rgba(244,240,228,.4); }
+  .footer-copy { font-size:10px; letter-spacing:.12em; color:rgba(244,240,228,.2); font-weight:200; }
+  .footer-nav { display:flex; gap:28px; list-style:none; }
+  .footer-nav a { font-size:10px; letter-spacing:.18em; color:rgba(244,240,228,.3); text-decoration:none; transition:color .3s; }
+  .footer-nav a:hover { color:var(--fern); }
+
+  .reveal { opacity:0; transform:translateY(32px); transition:opacity .9s ease,transform .9s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+  .reveal-delay-1 { transition-delay:.12s; }
+  .reveal-delay-2 { transition-delay:.24s; }
+  .reveal-delay-3 { transition-delay:.36s; }
+
+  @media (max-width:1024px) {
+    nav { padding:22px 40px; }
+    nav.scrolled { padding:16px 40px; }
+    .hero-content { padding:0 40px 64px; }
+    .philosophy { grid-template-columns:1fr; }
+    .phil-body { padding:72px 40px; order:1; }
+    .phil-img { order:0; min-height:300px; }
+    .season,.reserve-section { padding:80px 40px; }
+    .farm { grid-template-columns:1fr; }
+    .farm-imgs { min-height:300px; }
+    .farm-body { padding:64px 40px; }
+    footer { padding:40px; }
+  }
+  @media (max-width:768px) {
+    nav { padding:18px 24px; }
+    .nav-links { gap:20px; }
+    .hero-content { padding:0 24px 56px; }
+    .hero-bottom { flex-direction:column; align-items:flex-start; gap:28px; }
+    .hero-reserve { align-items:flex-start; }
+    .season { padding:72px 24px; }
+    .season-header { flex-direction:column; align-items:flex-start; gap:16px; }
+    .season-note { text-align:left; }
+    .season-grid { grid-template-columns:1fr; }
+    .dish-card.full { grid-column:span 1; }
+    .reserve-section { flex-direction:column; align-items:flex-start; padding:72px 24px; }
+    .reserve-info { flex-direction:column; gap:20px; }
+    .reserve-form { min-width:100%; }
+    .farm-body { padding:56px 24px; }
+    footer { padding:32px 24px; }
+  }
+  @media (max-width:480px) {
+    .nav-links { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav id="nav">
+  <a href="#" class="nav-logo">TERRA</a>
+  <ul class="nav-links">
+    <li><a href="#philosophy">PHILOSOPHY</a></li>
+    <li><a href="#menu">MENU</a></li>
+    <li><a href="#farm">FARM</a></li>
+    <li><a href="#reserve">RESERVE</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-season">SPRING MENU 2025 — NOW SERVING</p>
+    <h1 class="hero-title"><em>土</em>の声を、<br>皿に。</h1>
+    <div class="hero-bottom">
+      <p class="hero-sub">農家と直接繋がり、旬の素材だけを使うファーム・トゥ・テーブルレストラン。東京・代官山で、大地の恵みをお届けします。</p>
+      <div class="hero-reserve">
+        <span class="hero-reserve-label">RESERVATION</span>
+        <a href="#reserve" class="btn-reserve">席を予約する</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<div class="philosophy" id="philosophy">
+  <div class="phil-body">
+    <p class="section-label reveal">PHILOSOPHY</p>
+    <h2 class="phil-heading reveal reveal-delay-1">
+      素材が主役の<br><em>料理哲学。</em>
+    </h2>
+    <p class="phil-text reveal reveal-delay-2">
+      TERRAのキッチンに、冷凍食品は存在しません。すべての食材は、毎朝提携農家から直送される当日仕入れのもの。シェフの手が加えるのは、その素材の声を引き出すための最小限の技術だけです。<br><br>
+      調理法はシンプルに。余分な加工を加えず、土の香りを生かす。それがTERRAの料理哲学です。
+    </p>
+    <a href="#farm" class="btn-text reveal reveal-delay-3">提携農家について</a>
+  </div>
+  <div class="phil-img reveal">
+    <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=900&auto=format&fit=crop&q=80" alt="Philosophy">
+  </div>
+</div>
+
+<!-- SEASON MENU -->
+<section class="season" id="menu">
+  <div class="season-header">
+    <div>
+      <p class="section-label reveal">SPRING MENU</p>
+      <h2 class="season-heading reveal reveal-delay-1"><em>春</em>の<br>おまかせコース</h2>
+    </div>
+    <p class="season-note reveal">¥18,000 / person<br>（税・サービス料込）<br>ペアリング +¥8,000</p>
+  </div>
+  <div class="season-grid">
+    <div class="dish-card full reveal">
+      <div class="dish-img">
+        <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=1400&auto=format&fit=crop&q=80" alt="Amuse">
+      </div>
+      <div class="dish-body">
+        <p class="dish-course">AMUSE-BOUCHE</p>
+        <h3 class="dish-name">春の土寄せ</h3>
+        <p class="dish-desc">千葉・大地農場のたけのこ、独活、蕨のブルーテ。土の記憶をスプーン一口に凝縮した、春の始まり。</p>
+      </div>
+    </div>
+    <div class="dish-card reveal">
+      <div class="dish-img">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700&auto=format&fit=crop&q=80" alt="Appetizer">
+      </div>
+      <div class="dish-body">
+        <p class="dish-course">APPETIZER</p>
+        <h3 class="dish-name">菜の花と蛤</h3>
+        <p class="dish-desc">三重産の蛤を菜の花の素揚げと。潮の香りと苦みの対話。</p>
+      </div>
+    </div>
+    <div class="dish-card reveal reveal-delay-1">
+      <div class="dish-img">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=700&auto=format&fit=crop&q=80" alt="Main">
+      </div>
+      <div class="dish-body">
+        <p class="dish-course">MAIN</p>
+        <h3 class="dish-name">山梨A5和牛 × 山菜</h3>
+        <p class="dish-desc">低温調理した和牛ロースに、今朝採りの山菜を添えて。薪火の香りを纏わせた、春のメインディッシュ。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FARM -->
+<div class="farm" id="farm">
+  <div class="farm-imgs reveal">
+    <img src="https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?w=600&auto=format&fit=crop&q=80" alt="Farm 1">
+    <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=400&auto=format&fit=crop&q=80" alt="Farm 2">
+    <img src="https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?w=400&auto=format&fit=crop&q=80" alt="Farm 3">
+  </div>
+  <div class="farm-body">
+    <p class="section-label reveal">OUR FARMS</p>
+    <h2 class="farm-heading reveal reveal-delay-1">
+      顔の見える<br><em>農家から、直送。</em>
+    </h2>
+    <p class="farm-text reveal reveal-delay-2">
+      TERRAは現在、全国8農家と直接契約を結んでいます。農薬不使用・有機栽培にこだわる農家だけを厳選し、週3回の直送体制を確立。シェフが農家を定期訪問し、作付けの段階から料理のメニューを共に考えます。
+    </p>
+    <div class="farm-tags reveal reveal-delay-3">
+      <span class="farm-tag">千葉 大地農場</span>
+      <span class="farm-tag">山梨 森の牧場</span>
+      <span class="farm-tag">京都 里の野菜園</span>
+      <span class="farm-tag">三重 海の幸農業</span>
+      <span class="farm-tag">北海道 大雪根菜</span>
+    </div>
+  </div>
+</div>
+
+<!-- RESERVE -->
+<section class="reserve-section" id="reserve">
+  <div class="reserve-text reveal">
+    <p class="reserve-eyebrow">RESERVATION</p>
+    <h2 class="reserve-heading"><em>大地</em>の食卓へ、<br>ようこそ。</h2>
+    <div class="reserve-info">
+      <div class="reserve-info-item">
+        <p class="reserve-info-label">HOURS</p>
+        <p class="reserve-info-value">火〜日 18:00 – 22:00<br>（月曜定休）</p>
+      </div>
+      <div class="reserve-info-item">
+        <p class="reserve-info-label">LOCATION</p>
+        <p class="reserve-info-value">東京都渋谷区代官山町<br>X-XX-X</p>
+      </div>
+    </div>
+  </div>
+  <div class="reserve-form reveal reveal-delay-1">
+    <input class="reserve-input" type="text" placeholder="お名前">
+    <input class="reserve-input" type="email" placeholder="メールアドレス">
+    <input class="reserve-input" type="date">
+    <select class="reserve-input reserve-select">
+      <option value="" disabled selected>人数を選択</option>
+      <option>2名</option><option>3名</option><option>4名</option>
+      <option>5名〜（要相談）</option>
+    </select>
+    <button class="btn-submit-green">予約リクエスト送信 →</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">TERRA</div>
+  <ul class="footer-nav">
+    <li><a href="#">Instagram</a></li>
+    <li><a href="#">食べログ</a></li>
+    <li><a href="#">プライバシーポリシー</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 TERRA Farm to Table. All rights reserved.</p>
+</footer>
+
+<script>
+  const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+  (function a(){cursor.style.left=mx+'px';cursor.style.top=my+'px';rx+=(mx-rx)*.11;ry+=(my-ry)*.11;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(a);})();
+  document.querySelectorAll('a,button,.dish-card').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cursor.classList.add('hover');ring.classList.add('hover');});
+    el.addEventListener('mouseleave',()=>{cursor.classList.remove('hover');ring.classList.remove('hover');});
+  });
+  window.addEventListener('scroll',()=>{ document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60); });
+  const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

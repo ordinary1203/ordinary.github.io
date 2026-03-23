@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — HAKŪ 空間設計事務所</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Sans+JP:wght@200;300;400&family=Noto+Serif+JP:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  :root {
+    --white:#F8F6F2; --off-white:#EDE9E3; --stone:#C4BAA8;
+    --warm-gray:#8C8680; --charcoal:#2A2825; --black:#141310;
+    --gold:#B09A7A; --gold-light:#D4C4A8;
+    --serif:'Cormorant Garamond','Noto Serif JP',serif;
+    --sans:'Noto Sans JP',sans-serif;
+  }
+  html { scroll-behavior:smooth; }
+  body { background:var(--white); color:var(--charcoal); font-family:var(--sans); font-weight:300; overflow-x:hidden; cursor:none; }
+  .cursor { position:fixed; width:8px; height:8px; background:var(--charcoal); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:width .3s,height .3s,background .3s; }
+  .cursor-ring { position:fixed; width:36px; height:36px; border:1px solid var(--charcoal); border-radius:50%; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:width .3s,height .3s,opacity .3s; opacity:.5; }
+  .cursor.hover { width:14px; height:14px; background:var(--gold); }
+  .cursor-ring.hover { width:56px; height:56px; opacity:.2; border-color:var(--gold); }
+  @media (hover:none){ .cursor,.cursor-ring{display:none;} body{cursor:auto;} }
+
+  nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:28px 60px; background:rgba(248,246,242,.95); backdrop-filter:blur(12px); border-bottom:1px solid rgba(196,186,168,.25); transition:padding .3s; }
+  .nav-logo { font-family:var(--serif); font-size:22px; font-weight:300; letter-spacing:.25em; color:var(--charcoal); text-decoration:none; }
+  .nav-links { display:flex; gap:44px; list-style:none; }
+  .nav-links a { font-size:11px; letter-spacing:.2em; color:var(--warm-gray); text-decoration:none; font-weight:300; position:relative; white-space:nowrap; transition:color .3s; }
+  .nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:1px; background:var(--gold); transform:scaleX(0); transition:transform .3s; transform-origin:left; }
+  .nav-links a:hover { color:var(--charcoal); }
+  .nav-links a:hover::after,.nav-links a.active::after { transform:scaleX(1); }
+  .nav-links a.active { color:var(--charcoal); }
+
+  /* MAIN LAYOUT */
+  .main { display:grid; grid-template-columns:1fr 1fr; min-height:100vh; }
+
+  /* LEFT: IMAGE SIDE */
+  .contact-visual {
+    position: sticky; top:0;
+    height: 100vh;
+    overflow: hidden;
+  }
+  .contact-visual img { width:100%; height:100%; object-fit:cover; }
+  .contact-visual-overlay {
+    position:absolute; inset:0;
+    background:linear-gradient(to right, rgba(20,19,16,.4) 0%, rgba(20,19,16,.1) 100%);
+  }
+  .contact-visual-text {
+    position:absolute; bottom:72px; left:60px; right:40px;
+    opacity:0; animation:fu 1s ease .5s forwards;
+  }
+  @keyframes fu { from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);} }
+  .visual-eyebrow { font-size:9px; letter-spacing:.4em; color:var(--gold-light); font-weight:300; margin-bottom:16px; }
+  .visual-title { font-family:var(--serif); font-size:clamp(32px,3.5vw,52px); font-weight:300; line-height:1.15; color:var(--white); letter-spacing:.02em; }
+  .visual-title em { font-style:italic; color:var(--gold-light); }
+  .visual-info { margin-top:40px; display:flex; flex-direction:column; gap:16px; }
+  .visual-info-item { display:flex; flex-direction:column; gap:4px; }
+  .visual-info-label { font-size:9px; letter-spacing:.3em; color:var(--gold); font-weight:300; }
+  .visual-info-value { font-size:13px; color:rgba(248,246,242,.7); letter-spacing:.08em; font-weight:200; }
+
+  /* RIGHT: FORM SIDE */
+  .contact-form-side { padding:140px 72px 100px; display:flex; flex-direction:column; }
+  .section-label { font-size:9px; letter-spacing:.4em; color:var(--stone); font-weight:300; margin-bottom:44px; display:flex; align-items:center; gap:16px; }
+  .section-label::after { content:''; width:40px; height:1px; background:var(--stone); flex-shrink:0; }
+
+  /* TYPE SELECT */
+  .type-select { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:44px; }
+  .type-btn { padding:14px 20px; border:1px solid rgba(196,186,168,.4); background:transparent; font-family:var(--sans); font-size:11px; letter-spacing:.15em; color:var(--warm-gray); font-weight:300; cursor:pointer; transition:all .25s; text-align:center; }
+  .type-btn:hover,.type-btn.active { background:var(--charcoal); border-color:var(--charcoal); color:var(--white); }
+
+  /* FORM */
+  .form-group { margin-bottom:28px; }
+  .form-group label { display:block; font-size:9px; letter-spacing:.3em; color:var(--gold); margin-bottom:10px; font-weight:300; }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width:100%; background:transparent; border:none; border-bottom:1px solid rgba(196,186,168,.4);
+    padding:10px 0; font-family:var(--sans); font-size:13px; color:var(--charcoal);
+    font-weight:300; letter-spacing:.06em; outline:none; transition:border-color .3s; -webkit-appearance:none;
+  }
+  .form-group input::placeholder,.form-group textarea::placeholder { color:rgba(42,40,37,.25); }
+  .form-group input:focus,.form-group textarea:focus,.form-group select:focus { border-bottom-color:var(--gold); }
+  .form-group textarea { resize:none; height:100px; }
+  .form-group select option { background:var(--white); color:var(--charcoal); }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  .form-note { font-size:11px; color:var(--stone); letter-spacing:.06em; line-height:1.8; margin-bottom:36px; font-weight:200; }
+  .form-note a { color:var(--gold); text-decoration:none; }
+  .btn-submit {
+    padding:16px 52px; background:var(--charcoal); border:1px solid var(--charcoal);
+    color:var(--white); font-family:var(--sans); font-size:10px; letter-spacing:.3em;
+    cursor:pointer; font-weight:300; transition:background .3s,color .3s; align-self:flex-start;
+  }
+  .btn-submit:hover { background:var(--gold); border-color:var(--gold); }
+
+  /* THANKS STATE */
+  .thanks-msg { display:none; text-align:center; padding:60px 0; }
+  .thanks-msg.visible { display:flex; flex-direction:column; align-items:center; gap:20px; }
+  .thanks-icon { width:48px; height:48px; border:1px solid var(--gold); border-radius:50%; display:flex; align-items:center; justify-content:center; }
+  .thanks-icon svg { width:20px; height:20px; stroke:var(--gold); fill:none; stroke-width:1.5; }
+  .thanks-title { font-family:var(--serif); font-size:28px; font-weight:300; letter-spacing:.05em; }
+  .thanks-body { font-size:13px; color:var(--warm-gray); line-height:2; letter-spacing:.06em; font-weight:200; }
+
+  /* FAQ */
+  .faq-section { padding:80px 72px 40px; border-top:1px solid rgba(196,186,168,.25); }
+  .faq-heading { font-family:var(--serif); font-size:22px; font-weight:300; letter-spacing:.04em; margin-bottom:36px; }
+  .faq-item { border-bottom:1px solid rgba(196,186,168,.3); }
+  .faq-q { display:flex; justify-content:space-between; align-items:center; padding:20px 0; cursor:pointer; gap:16px; }
+  .faq-q-text { font-size:13px; letter-spacing:.06em; font-weight:300; color:var(--charcoal); line-height:1.6; }
+  .faq-icon { width:20px; height:20px; flex-shrink:0; position:relative; }
+  .faq-icon::before,.faq-icon::after { content:''; position:absolute; top:50%; left:50%; width:12px; height:1px; background:var(--gold); transform:translate(-50%,-50%); transition:transform .3s; }
+  .faq-icon::after { transform:translate(-50%,-50%) rotate(90deg); }
+  .faq-item.open .faq-icon::after { transform:translate(-50%,-50%) rotate(0deg); opacity:0; }
+  .faq-a { max-height:0; overflow:hidden; transition:max-height .4s ease; }
+  .faq-item.open .faq-a { max-height:200px; }
+  .faq-a-text { font-size:12.5px; color:var(--warm-gray); line-height:2.1; letter-spacing:.05em; font-weight:200; padding-bottom:20px; }
+
+  footer { background:var(--black); padding:48px 60px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; border-top:1px solid rgba(196,186,168,.1); }
+  .footer-logo { font-family:var(--serif); font-size:20px; font-weight:300; letter-spacing:.25em; color:rgba(248,246,242,.6); }
+  .footer-copy { font-size:10px; letter-spacing:.12em; color:rgba(248,246,242,.25); font-weight:200; }
+  .footer-nav { display:flex; gap:32px; list-style:none; flex-wrap:wrap; }
+  .footer-nav a { font-size:10px; letter-spacing:.2em; color:rgba(248,246,242,.35); text-decoration:none; font-weight:300; transition:color .3s; }
+  .footer-nav a:hover { color:var(--gold); }
+
+  .reveal { opacity:0; transform:translateY(28px); transition:opacity .8s ease,transform .8s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+  .reveal-delay-1 { transition-delay:.1s; }
+  .reveal-delay-2 { transition-delay:.2s; }
+
+  @media (max-width:1024px) {
+    nav { padding:22px 40px; }
+    .main { grid-template-columns:1fr; }
+    .contact-visual { position:relative; height:50vh; }
+    .contact-visual-text { bottom:40px; left:40px; right:40px; }
+    .contact-form-side { padding:72px 40px 80px; }
+    .faq-section { padding:60px 40px 40px; }
+    footer { padding:40px; }
+  }
+  @media (max-width:768px) {
+    nav { padding:18px 24px; }
+    .nav-links { gap:20px; }
+    .contact-visual { height:45vh; }
+    .contact-visual-text { bottom:32px; left:24px; right:24px; }
+    .contact-form-side { padding:56px 24px 72px; }
+    .form-row { grid-template-columns:1fr; gap:0; }
+    .type-select { grid-template-columns:1fr 1fr; }
+    .faq-section { padding:48px 24px 32px; }
+    footer { padding:32px 24px; }
+  }
+  @media (max-width:480px) {
+    .nav-links { display:none; }
+    .type-select { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">HAKŪ</a>
+  <ul class="nav-links">
+    <li><a href="about.html">About</a></li>
+    <li><a href="works.html">Works</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="main">
+
+  <!-- LEFT -->
+  <div class="contact-visual">
+    <img src="https://images.unsplash.com/photo-1600566753151-384129cf4e3e?w=1000&auto=format&fit=crop&q=80" alt="Contact">
+    <div class="contact-visual-overlay"></div>
+    <div class="contact-visual-text">
+      <p class="visual-eyebrow">GET IN TOUCH</p>
+      <h1 class="visual-title">あなたの空間を、<br><em>共に創りましょう。</em></h1>
+      <div class="visual-info">
+        <div class="visual-info-item">
+          <span class="visual-info-label">STUDIO</span>
+          <span class="visual-info-value">東京都港区南青山 3-X-X</span>
+        </div>
+        <div class="visual-info-item">
+          <span class="visual-info-label">EMAIL</span>
+          <span class="visual-info-value"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="98f0fdf4f4f7d8f0f9f3edb5fcfdebf1fff6b6f2e8">[email&#160;protected]</a></span>
+        </div>
+        <div class="visual-info-item">
+          <span class="visual-info-label">HOURS</span>
+          <span class="visual-info-value">月〜金　10:00 – 18:00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="contact-form-side">
+    <p class="section-label reveal">CONTACT FORM</p>
+
+    <!-- TYPE -->
+    <div class="type-select reveal reveal-delay-1">
+      <button class="type-btn active" data-type="住宅インテリア">住宅インテリア</button>
+      <button class="type-btn" data-type="商業・ホスピタリティ">商業・ホスピタリティ</button>
+      <button class="type-btn" data-type="建築コンサルティング">建築コンサルティング</button>
+      <button class="type-btn" data-type="その他">その他</button>
+    </div>
+
+    <!-- FORM -->
+    <form id="contactForm" class="reveal reveal-delay-2">
+      <input type="hidden" id="selectedType" value="住宅インテリア">
+      <div class="form-row">
+        <div class="form-group">
+          <label>お名前 *</label>
+          <input type="text" id="fname" placeholder="山田 太郎" required>
+        </div>
+        <div class="form-group">
+          <label>会社名・屋号</label>
+          <input type="text" placeholder="任意">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>メールアドレス *</label>
+          <input type="email" id="femail" placeholder="hello@example.com" required>
+        </div>
+        <div class="form-group">
+          <label>電話番号</label>
+          <input type="tel" placeholder="090-0000-0000">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>プロジェクトの予算感</label>
+        <select>
+          <option value="" disabled selected>選択してください</option>
+          <option>〜500万円</option>
+          <option>500万〜1,000万円</option>
+          <option>1,000万〜3,000万円</option>
+          <option>3,000万円以上</option>
+          <option>未定 / 要相談</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>ご希望のスケジュール</label>
+        <select>
+          <option value="" disabled selected>選択してください</option>
+          <option>3ヶ月以内に開始したい</option>
+          <option>半年以内に開始したい</option>
+          <option>1年以内に開始したい</option>
+          <option>まだ未定</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>メッセージ *</label>
+        <textarea placeholder="プロジェクトの概要・ご要望・気になっていることなど、何でもお書きください。" required></textarea>
+      </div>
+      <p class="form-note">送信することで<a href="#">プライバシーポリシー</a>に同意したものとみなします。<br>通常2営業日以内にご返信いたします。</p>
+      <button type="submit" class="btn-submit">送信する &nbsp;→</button>
+    </form>
+
+    <!-- THANKS -->
+    <div class="thanks-msg" id="thanksMsg">
+      <div class="thanks-icon">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h3 class="thanks-title">送信しました。</h3>
+      <p class="thanks-body">お問い合わせありがとうございます。<br>2営業日以内にご連絡いたします。</p>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq-section">
+      <h3 class="faq-heading">よくあるご質問</h3>
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="faq-q-text">初回相談は有料ですか？</span>
+          <span class="faq-icon"></span>
+        </div>
+        <div class="faq-a"><p class="faq-a-text">初回コンサルテーション（最大60分）は無料です。プロジェクトの概要・ご要望・予算感などを共有いただいた上で、進め方をご提案します。</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="faq-q-text">東京以外のプロジェクトも対応可能ですか？</span>
+          <span class="faq-icon"></span>
+        </div>
+        <div class="faq-a"><p class="faq-a-text">はい、全国対応しています。京都・大阪・軽井沢・北海道など、地方のプロジェクトも多数手がけています。遠方の場合は交通費・宿泊費が別途かかります。</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="faq-q-text">設計から施工まで一括でお願いできますか？</span>
+          <span class="faq-icon"></span>
+        </div>
+        <div class="faq-a"><p class="faq-a-text">可能です。設計・家具選定・施工管理まで一貫して対応しています。信頼のおける施工会社と提携しており、品質管理も含めてワンストップで進めることができます。</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="faq-q-text">小規模なリノベーションでも相談できますか？</span>
+          <span class="faq-icon"></span>
+        </div>
+        <div class="faq-a"><p class="faq-a-text">はい。1室のリノベーションから承っています。まずはご相談ください。規模に関わらず、誠実に向き合います。</p></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">HAKŪ</div>
+  <ul class="footer-nav">
+    <li><a href="#">Instagram</a></li>
+    <li><a href="#">Behance</a></li>
+    <li><a href="#">プライバシーポリシー</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 HAKŪ Design Studio. All rights reserved.</p>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+  (function a(){cursor.style.left=mx+'px';cursor.style.top=my+'px';rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(a);})();
+  document.querySelectorAll('a,button,input,textarea,select').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cursor.classList.add('hover');ring.classList.add('hover');});
+    el.addEventListener('mouseleave',()=>{cursor.classList.remove('hover');ring.classList.remove('hover');});
+  });
+
+  // Type buttons
+  document.querySelectorAll('.type-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.type-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('selectedType').value=btn.dataset.type;
+    });
+  });
+
+  // Form submit (demo)
+  document.getElementById('contactForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    document.getElementById('contactForm').style.display='none';
+    document.getElementById('thanksMsg').classList.add('visible');
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(q=>{
+    q.addEventListener('click',()=>{
+      const item=q.parentElement;
+      const isOpen=item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+      if(!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Scroll reveal
+  const obs=new Intersec
